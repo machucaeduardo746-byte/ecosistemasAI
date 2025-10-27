@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lluvia de Emociones</title>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      background: #000;
+      font-family: 'Comfortaa', cursive;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+
+    .sistema {
+      position: relative;
+      width: 300px;
+      height: 300px;
+      transform-style: preserve-3d;
+      animation: girar 30s linear infinite;
+    }
+
+    @keyframes girar {
+      to { transform: rotateY(360deg); }
+    }
+
+    .saturno {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 70% 30%, #ffd990, #9e7855);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: inset 5px 5px 20px rgba(0,0,0,0.5), 0 0 40px rgba(255, 200, 80, 0.6);
+      z-index: 10;
+    }
+
+    .anillo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      border: 20px solid transparent;
+      border-top-color: rgba(255, 240, 200, 0.6);
+      border-bottom-color: rgba(255, 240, 200, 0.3);
+      transform: translate(-50%, -50%) rotateX(80deg);
+      z-index: 9;
+    }
+
+    .frase {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      font-size: 1em;
+      padding: 10px 16px;
+      border-radius: 30px;
+      font-weight: bold;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      color: #f8f8f8;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .emoji {
+      font-size: 1em;
+      margin-left: 6px;
+    }
+
+    .frase:nth-child(3)  { transform: translate(-50%, -50%) rotateY(0deg) translateZ(300px); }
+    .frase:nth-child(4)  { transform: translate(-50%, -50%) rotateY(30deg) translateZ(300px); }
+    .frase:nth-child(5)  { transform: translate(-50%, -50%) rotateY(60deg) translateZ(300px); }
+    .frase:nth-child(6)  { transform: translate(-50%, -50%) rotateY(90deg) translateZ(300px); }
+    .frase:nth-child(7)  { transform: translate(-50%, -50%) rotateY(120deg) translateZ(300px); }
+    .frase:nth-child(8)  { transform: translate(-50%, -50%) rotateY(150deg) translateZ(300px); }
+    .frase:nth-child(9)  { transform: translate(-50%, -50%) rotateY(180deg) translateZ(300px); }
+    .frase:nth-child(10) { transform: translate(-50%, -50%) rotateY(210deg) translateZ(300px); }
+    .frase:nth-child(11) { transform: translate(-50%, -50%) rotateY(240deg) translateZ(300px); }
+    .frase:nth-child(12) { transform: translate(-50%, -50%) rotateY(270deg) translateZ(300px); }
+    .frase:nth-child(13) { transform: translate(-50%, -50%) rotateY(300deg) translateZ(300px); }
+    .frase:nth-child(14) { transform: translate(-50%, -50%) rotateY(330deg) translateZ(300px); }
+
+    /* Lluvia de emojis */
+    .lluvia {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 999;
+    }
+
+    .gota {
+      position: absolute;
+      font-size: 1.5em;
+      animation: caer 2s linear forwards;
+    }
+
+    @keyframes caer {
+      0% { transform: translateY(-50px) scale(1); opacity: 1; }
+      100% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sistema">
+    <div class="saturno"></div>
+    <div class="anillo"></div>
+
+    <div class="frase">Te extraño <span class="emoji">🥺</span></div>
+    <div class="frase">Eres mi todo <span class="emoji">👑</span></div>
+    <div class="frase">Mi princesa <span class="emoji">👸</span></div>
+    <div class="frase">Contigo soy feliz <span class="emoji">😊</span></div>
+    <div class="frase">Tímida <span class="emoji">🤭</span></div>
+    <div class="frase">Conflictosa no lo sé <span class="emoji">🤷‍♀️</span></div>
+    <div class="frase">Te Quiero <span class="emoji">🥰</span></div>
+    <div class="frase">Eres Genial <span class="emoji">🤩</span></div>
+    <div class="frase">Mi Luz <span class="emoji">🌟</span></div>
+    <div class="frase">Siempre a mi lado <span class="emoji">🤗</span></div>
+    <div class="frase">Contigo es Mejor <span class="emoji">💖</span></div>
+  </div>
+
+  <div class="lluvia" id="lluvia"></div>
+
+  <script>
+    const frases = document.querySelectorAll('.frase');
+    const lluvia = document.getElementById('lluvia');
+
+    frases.forEach(f => {
+      f.addEventListener('click', () => {
+        const emoji = f.querySelector('.emoji')?.textContent || '✨';
+        for (let i = 0; i < 30; i++) {
+          const gota = document.createElement('div');
+          gota.className = 'gota';
+          gota.textContent = emoji;
+          gota.style.left = Math.random() * 100 + 'vw';
+          gota.style.animationDelay = (Math.random() * 1.5) + 's';
+          lluvia.appendChild(gota);
+          setTimeout(() => gota.remove(), 3000);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
